@@ -1,0 +1,19 @@
+# Checks every change. Publishes site/ to GitLab Pages from the default branch.
+stages: [test, deploy]
+
+check:
+  stage: test
+  image: python:3-alpine
+  script:
+    - python tools/check.py
+
+pages:
+  stage: deploy
+  image: alpine:latest
+  script:
+    - rm -rf public
+    - cp -r site public
+  artifacts:
+    paths: [public]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

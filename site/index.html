@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Usama bin Laden: Deceased</title>
+<meta name="description" content="An independent memorial dossier on the man behind 9/11 and the 2,977 people killed that morning. Not a government website.">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2307080a'/%3E%3Cpath d='M4 2h3v12H4zM9 2h3v12H9z' fill='%23dfe8f5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600&family=Big+Shoulders+Display:wght@800;900&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<!-- Notice shown on every visit -->
+<dialog id="gate" aria-labelledby="gate-title">
+  <h2 id="gate-title">Before you enter</h2>
+  <p>This is an independent memorial project, not a website of the FBI or the U.S. government. It shows photographs of the September 11 attacks.</p>
+  <p class="more">Read more:
+    <a href="https://www.fbi.gov/history/cases-and-criminals/osama-bin-laden" target="_blank" rel="noopener">FBI on bin Laden</a>
+    <a href="https://www.fbi.gov/history/cases-and-criminals/911-investigation" target="_blank" rel="noopener">FBI 9/11 investigation</a>
+    <a href="https://9-11commission.gov/report/" target="_blank" rel="noopener">9/11 Commission Report</a>
+  </p>
+  <button id="enter" autofocus>Open the file</button>
+</dialog>
+
+<div class="bar">
+  <span>Independent project. Not a government site.</span>
+  <button id="sound" aria-pressed="false">Sound off</button>
+</div>
+
+<main>
+  <!-- 1. Portrait that burns apart. Each section below can be moved or deleted. -->
+  <section id="face" class="scene" aria-label="Portrait of Usama bin Laden made of 2,977 points of light">
+    <div class="stick">
+      <canvas id="c-face" aria-hidden="true"></canvas>
+      <h1><span>Usama </span><span>bin Laden</span></h1>
+      <p class="stamp">Deceased</p>
+      <p class="reveal-line">This face is made of 2,977 lights.<br>One for each person killed on 9/11.</p>
+    </div>
+  </section>
+
+  <!-- 2. The file: poster and four facts -->
+  <section class="file">
+    <figure>
+      <img src="assets/img/poster.png" width="930" height="951" alt="Text and photograph from the FBI wanted poster for Usama bin Laden, marked Deceased" loading="lazy">
+      <figcaption>FBI wanted poster, header removed</figcaption>
+    </figure>
+    <dl>
+      <div><dt>Born</dt><dd>1957</dd></div>
+      <div><dt>Founded</dt><dd>al-Qaeda</dd></div>
+      <div><dt>Reward</dt><dd>$25 million</dd></div>
+      <div><dt>Killed</dt><dd class="red">May 2, 2011</dd></div>
+    </dl>
+  </section>
+
+  <!-- 3. Death tolls -->
+  <section class="toll" aria-label="People killed in al-Qaeda attacks">
+    <div class="t1"><b>200+</b><p>U.S. embassies, Kenya and Tanzania<br>August 7, 1998</p></div>
+    <div class="t2"><b>17</b><p>USS Cole, Yemen<br>October 12, 2000</p></div>
+    <div class="t3"><b>2,977</b><p>New York, Virginia, Pennsylvania<br>September 11, 2001</p></div>
+  </section>
+
+  <!-- 4. The morning. data-t is the clock time; data-s lists which steps (from 0) show the photo. -->
+  <section id="morning" class="scene" aria-label="Timeline of the morning of September 11, 2001">
+    <div class="stick">
+      <img class="bg" data-s="0 1" src="assets/img/south-tower.jpg" alt="A fireball bursts from the South Tower as the North Tower burns">
+      <img class="bg" data-s="4" src="assets/img/flight93.jpg" alt="Aerial view of the Flight 93 crash site in Pennsylvania">
+      <img class="bg" data-s="5" src="assets/img/ground-zero.jpg" alt="Rescue workers climb the wreckage of the World Trade Center">
+      <div class="shade"></div>
+      <div class="clock" aria-hidden="true">8:46</div>
+      <ol>
+        <li data-t="8:46"><span class="sr">8:46 a.m. </span>The North Tower is hit.</li>
+        <li data-t="9:03"><span class="sr">9:03 a.m. </span>The South Tower is hit.</li>
+        <li data-t="9:37"><span class="sr">9:37 a.m. </span>The Pentagon is hit.</li>
+        <li data-t="9:59"><span class="sr">9:59 a.m. </span>The South Tower falls.</li>
+        <li data-t="10:03"><span class="sr">10:03 a.m. </span>Flight 93. The passengers fought back.</li>
+        <li data-t="10:28"><span class="sr">10:28 a.m. </span>The North Tower falls.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. 2,977 lights form the towers -->
+  <section id="towers" class="scene" aria-label="2,977 lights rise into the shape of the Twin Towers">
+    <div class="stick">
+      <canvas id="c-towers" aria-hidden="true"></canvas>
+      <div class="count"><b id="n">2,977</b><p>people. One morning.</p></div>
+      <ul><li><b>2,753</b> New York</li><li><b>184</b> Pentagon</li><li><b>40</b> Flight 93</li></ul>
+    </div>
+  </section>
+
+  <!-- 6. The raid -->
+  <section class="found">
+    <h2>They found him.</h2>
+    <figure>
+      <img src="assets/img/situation-room.jpg" width="1280" height="853" loading="lazy" alt="President Obama and his national security team watch the bin Laden raid from the White House Situation Room">
+      <figcaption>White House Situation Room, May 1, 2011. Photo: Pete Souza</figcaption>
+    </figure>
+    <p>Abbottabad, Pakistan. Shot dead by U.S. special forces.</p>
+  </section>
+
+  <!-- 7. Closing screen -->
+  <section class="end">
+    <img src="assets/img/tribute.jpg" loading="lazy" alt="Two beams of light rise over Lower Manhattan at night">
+    <div><h2>He is gone.<br>They are not forgotten.</h2>
+    <p class="acts"><a class="cta" href="https://neverforget.org/" target="_blank" rel="noopener">Support the Never Forget Fund</a>
+    <a class="cta alt" href="https://www.911memorial.org/" target="_blank" rel="noopener">Visit the 9/11 Memorial</a></p></div>
+  </section>
+</main>
+
+<footer>
+  <p>The guilt belongs to bin Laden and al-Qaeda. Not to his family, a nation or a faith.</p>
+  <a href="legal.html">Legal notice, sources and family statement</a>
+</footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/portrait.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

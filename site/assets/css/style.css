@@ -1,0 +1,130 @@
+/* Design settings. Change these first.
+   --red and --light must stay six-digit hex: the animation reads them. */
+:root{
+  --ink:#07080a;    /* page background */
+  --steel:#8d97a5;  /* secondary text */
+  --light:#dfe8f5;  /* main text and freed lights */
+  --red:#e0161b;    /* accent and portrait */
+  --disp:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;
+  --text:"Archivo Narrow","Arial Narrow",Arial,sans-serif;
+  --pad:clamp(20px,5vw,80px);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ink);color:var(--light);font:400 18px/1.5 var(--text);-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+img,canvas{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit;text-underline-offset:.25em}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--light);outline-offset:3px}
+h1,h2,.stamp,.clock,.toll b,.count b,dd{font-family:var(--disp);font-weight:900;line-height:.86;text-transform:uppercase}
+.red{color:var(--red)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button,.cta{font:600 18px/1 var(--text);color:#fff;background:var(--red);border:0;padding:16px 24px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.cta:hover{background:#b90f14}
+
+/* Notice */
+#gate{margin:auto;width:min(440px,calc(100vw - 32px));background:#101318;color:var(--light);border:0;border-top:6px solid var(--red);padding:28px}
+#gate::backdrop{background:rgba(4,5,6,.86)}
+#gate h2{font-size:38px;margin-bottom:14px}
+#gate p{margin-bottom:16px}
+#gate .more{font-size:16px;color:var(--steel)}
+#gate .more a{display:block;color:var(--light);padding:3px 0}
+#gate button{width:100%}
+
+/* Fixed top bar */
+.bar{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px var(--pad);font-size:14px;color:var(--light);background:rgba(7,8,10,.78)}
+.bar button{background:none;padding:10px 0;font-size:14px;color:var(--light);text-decoration:underline;text-underline-offset:.25em;white-space:nowrap}
+
+/* Shared: tall sections with a pinned screen */
+.scene{position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stick canvas{position:absolute;inset:0;width:100%;height:100%}
+
+/* 1. Portrait */
+#face{height:320vh}
+h1{position:absolute;left:var(--pad);bottom:6vh;font-size:clamp(76px,min(13vw,27vh),260px);letter-spacing:-.015em;color:var(--light);will-change:transform,opacity}
+h1 span{display:block}
+.stamp{position:absolute;left:var(--pad);top:24vh;color:var(--red);font-size:clamp(38px,6.5vw,110px);border:.09em solid;padding:.12em .2em .14em;transform:rotate(-9deg)}
+.go .stamp{animation:slam .45s 1.5s cubic-bezier(.2,.9,.3,1) backwards}
+@keyframes slam{from{opacity:0;transform:rotate(-3deg) scale(2.6)}}
+.reveal-line{position:absolute;inset:auto var(--pad) 12vh;text-align:center;font-size:clamp(24px,3.2vw,46px);line-height:1.25;opacity:0;text-shadow:0 0 24px var(--ink),0 0 8px var(--ink)}
+
+/* 2. The file */
+.file{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,7vw,120px);align-items:center;padding:16vh var(--pad)}
+.file img{width:100%;box-shadow:0 30px 80px #000}
+.file figure{transform:rotate(-2.5deg)}
+figcaption{font-size:15px;color:var(--steel);padding-top:12px}
+dl>div{padding:18px 0;border-bottom:1px solid #2a3039}
+dt{color:var(--steel);margin-bottom:10px}
+dd{margin:0;font-size:clamp(46px,7vw,112px);color:var(--light)}
+dd.red{color:var(--red)}
+
+/* 3. Death tolls */
+.toll{padding:10vh 0 0;overflow:hidden}
+.toll>div{padding:0 var(--pad) 9vh}
+.toll b{display:block}
+.toll p{margin-top:20px;font-size:20px;color:var(--steel)}
+.t1 b{font-size:clamp(80px,13vw,210px)}
+.t2{text-align:right}.t2 b{font-size:clamp(70px,9vw,150px)}
+.toll .t3{background:var(--red);padding-top:8vh;padding-bottom:8vh}
+.t3 b{font-size:clamp(130px,39vw,760px);letter-spacing:-.03em;color:var(--ink);margin-left:-.03em}
+.toll .t3 p{color:#fff;margin-top:clamp(24px,6vw,110px)}
+
+/* 4. The morning */
+#morning{height:720vh}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s;transform:scale(var(--z,1))}
+.bg.on{opacity:1}
+.shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,8,10,.94) 4%,rgba(7,8,10,.35) 50%,rgba(7,8,10,.3))}
+.clock{position:absolute;left:calc(var(--pad) - .03em);bottom:19vh;font-size:clamp(130px,31vw,560px);letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+#morning ol{list-style:none;padding:0}
+#morning li{position:absolute;left:var(--pad);right:var(--pad);bottom:9vh;font-size:clamp(24px,3.4vw,50px);line-height:1.15;color:#fff;opacity:0}
+#morning li.on{opacity:1;transition:opacity .4s}
+
+/* 5. Towers of light */
+#towers{height:340vh}
+.count{position:absolute;left:var(--pad);bottom:15vh}
+.count b{display:block;font-size:clamp(96px,17vw,300px);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.count p{font-size:clamp(22px,2.6vw,38px);margin-top:clamp(18px,2.8vw,50px)}
+#towers ul{position:absolute;left:var(--pad);right:var(--pad);bottom:5vh;display:flex;flex-wrap:wrap;gap:4px 32px;list-style:none;padding:0;font-size:20px;color:var(--steel)}
+#towers li b{color:var(--light)}
+
+/* 6. The raid */
+.found{padding:18vh var(--pad)}
+.found h2{font-size:clamp(76px,16.5vw,300px);color:var(--red);margin-bottom:5vh}
+.found figure{max-width:1280px;margin-left:auto}
+.found>p{margin-top:5vh;font-size:clamp(24px,3vw,44px);line-height:1.2}
+
+/* 7. Closing screen and footer */
+.end{position:relative;min-height:100vh;display:grid;align-items:start}
+.end>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.end::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink),rgba(7,8,10,.45) 45%,transparent 70%)}
+.end div{position:relative;z-index:1;padding:10vh var(--pad)}
+.end h2{font-size:clamp(48px,8vw,140px);margin-bottom:32px}
+.end .cta{background:var(--light);color:var(--ink)}
+.end .cta:hover{background:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.end .alt{background:var(--ink);color:var(--light)}
+.end .alt:hover{background:#1b2028}
+footer{padding:40px var(--pad) 56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}
+
+/* Legal page */
+.legal{max-width:760px;margin:0 auto;padding:48px 20px 80px}
+.legal h1{position:static;font-size:clamp(52px,9vw,92px);margin:32px 0}
+.legal h2{font-size:34px;line-height:1;margin:52px 0 14px}
+.legal p,.legal ul{margin-bottom:16px}
+.legal ul{padding-left:20px}
+.legal li{margin-bottom:8px}
+
+/* Small screens and reduced motion */
+@media(max-width:720px){
+  .file{grid-template-columns:minmax(0,1fr)}
+  .stamp{left:auto;right:var(--pad);top:auto;bottom:calc(6vh + 160px)}
+  .clock{bottom:22vh}
+  #towers ul{font-size:17px;gap:0 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .go .stamp{animation:none}
+  .bg,#morning li{transition:none}
+  .bg{transform:none}
+}
